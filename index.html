@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1분 자가체크 | 지민</title>
-<meta name="description" content="사소해서 놓치기 쉬운 습관 5가지, 내 얘기가 있는지 체크해 보세요.">
+<meta name="description" content="야식, 주말 과식, 굶는 다이어트까지 5가지를 체크하면 내 습관을 분석해 드려요.">
 <style>
-@font-face{font-family:PB;src:url(bold.ttf?v=2);font-display:swap}
-@font-face{font-family:PL;src:url(light.ttf?v=2);font-display:swap}
+@font-face{font-family:PB;src:url(bold.ttf?v=22);font-display:swap}
+@font-face{font-family:PL;src:url(light.ttf?v=22);font-display:swap}
 :root{--ink:#191917;--soft:#66645c;--line:#e4e2da;--lime:#a8f890;--wall:#c9c8bf}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -56,6 +56,23 @@ details p{margin:0 0 16px}
 .ask{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
 .ask p{margin:0 0 8px}.ask a{color:var(--ink);font-family:PB;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.prog{display:flex;gap:6px;padding:22px 20px 0}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--ink)}
+.stepno{margin:0 0 2px;color:var(--soft);font-size:15px}
+.memo{padding-top:24px}
+.nav{display:flex;gap:10px;max-width:428px;margin:0 auto}
+.bar .nav button{margin:0}.bar .nav #back{width:96px;flex:none;background:#eceae3;color:var(--ink)}
+.kind{margin:0;color:var(--soft);font-size:15px}
+.res h2{margin-bottom:8px}.lead{margin:0 0 22px}
+.map{background:#f4f3ee;border-radius:20px;padding:16px 20px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
+.row b{font-family:PL}.row.top b{font-family:PB}
+.pips{display:flex;gap:6px}.pips i{width:22px;height:12px;border-radius:4px;background:#dcdad1}.pips i.on{background:#8d8a7f}.row.top .pips i.on{background:#6fd64f}
+.sec{margin-top:32px}.sec h3{font-size:21px;line-height:1.35;letter-spacing:-.04em;margin:0 0 8px}.sec p{margin:0 0 10px}
+.todo{list-style:none;margin:0;padding:0}.todo li{padding:14px 0;border-top:1px solid var(--line)}.todo li:last-child{border-bottom:1px solid var(--line)}
+.todo span{display:block;color:var(--soft);font-size:15px}.todo b{display:block;font-size:18px;line-height:1.45}
+.ask{margin-top:36px;padding:24px 20px 20px;border:0;border-radius:20px;background:#eefbe9}
+.ask h3{font-size:21px;line-height:1.35;letter-spacing:-.04em;margin:0 0 4px}.ask p{margin:0 0 16px}
+.ask a.go{margin:0;background:var(--lime);color:var(--ink);text-decoration:none}
 </style>
 </head>
 <body>
@@ -64,67 +81,139 @@ details p{margin:0 0 16px}
     <img src="full.jpg" alt="검은 드레스를 입고 소파에 앉아 웃는 지민">
     <div class="hi">
       <h1>살이 왜 안 빠지는지<br>1분만 체크해 봐요</h1>
-      <p class="sub">사소해서 놓치기 쉬운 습관 5가지예요.</p>
+      <p class="sub">야식, 주말 과식, 굶는 다이어트까지 분석해 드려요.</p>
       <button id="start" class="go" type="button">체크해 보기</button>
     </div>
   </section>
 
   <section id="check" hidden>
+    <div class="prog" id="prog" aria-hidden="true"></div>
     <div class="memo">
-      <h1 id="q" tabindex="-1">이 중에 내 얘기 있어요?</h1>
-      <p class="sub">해당되는 것만 눌러 주세요.</p>
+      <p class="stepno" id="no"></p>
+      <h1 id="q" tabindex="-1"></h1>
+      <p class="sub">내 얘기 같은 건 모두 눌러 주세요.</p>
       <div id="list"></div>
     </div>
-    <p class="priv">체크한 내용은 저장되거나 저한테 오지 않아요. 편하게 눌러 보세요.</p>
-    <div class="bar"><button id="show" type="button">결과 보기</button></div>
+    <p class="priv" id="priv">체크한 내용은 저장되거나 저한테 오지 않아요.</p>
+    <div class="bar"><div class="nav"><button id="back" type="button">이전</button><button id="next" type="button">다음</button></div></div>
   </section>
 
   <section id="result" class="res" hidden>
     <div class="who"><img src="face.jpg" alt=""><p><b>지민</b><br>식습관 코치</p></div>
+    <p class="kind" id="kind"></p>
     <h2 id="head" tabindex="-1"></h2>
-    <div id="one" class="one"></div>
-    <div id="rest" class="rest" hidden><p>이건 다음에 해도 돼요</p><div id="more"></div></div>
+    <p class="lead" id="lead"></p>
+    <div class="map" id="map"></div>
+    <div id="body"></div>
     <a class="go" href="https://www.instagram.com/hlkkjm/">인스타에서 팁 더 보기</a>
     <button id="again" class="again" type="button">다시 체크하기</button>
     <div class="ask">
-      <p>내 생활에 맞는 방법이 궁금하다면<br><a id="form" href="#">1:1 다이어트 코칭 신청하기</a></p>
+      <h3>내 생활에 맞는 방법이 궁금하다면</h3>
+      <p>체크한 습관을 보고 같이 찾아 드려요.</p>
+      <a id="form" class="go" href="#">1:1 다이어트 코칭 신청하기</a>
     </div>
   </section>
 </main>
 <script>
-// 상담 신청 네이버 폼
 const FORM_URL = 'https://naver.me/FjmnOeKY';
-// 순서 = 오늘 바로 해 보기 쉬운 것부터
-const ITEMS = [
-  {id:'screen', q:'밥 먹을 때 폰이나 영상을 봐요', s:'폰 보면서 먹기', todo:'오늘 한 끼만 폰을 뒤집어 놓고 드셔 보세요', why:'딴 데를 보면서 먹으면 나중에 더 먹게 된다는 연구가 있어요. 제대로 먹은 기억이 잘 안 남아서일 수 있대요.'},
-  {id:'sit', q:'하루 종일 거의 앉아 있어요', s:'오래 앉아 있기', todo:'물 뜨러 일어날 때 2분만 더 걸어 보세요', why:'계속 앉아 있을 때보다 중간중간 잠깐씩 걸었을 때 식후 혈당이 덜 올랐다는 연구가 있어요. 운동복으로 안 갈아입어도 돼요.'},
-  {id:'left', q:'배불러도 아까워서 다 먹어요', s:'아까워서 다 먹기', todo:'다음 끼니는 먹기 전에 조금 덜어 놓고 시작해 보세요', why:'사람은 담긴 양이 많으면 자기도 모르게 더 먹는 편이래요. 남기는 건 어려워도 미리 덜어 두는 건 훨씬 쉬워요.'},
-  {id:'fast', q:'밥을 10분도 안 돼서 다 먹어요', s:'빨리 먹기', todo:'다음 끼니는 한 입 먹고 숟가락을 한 번 내려놔 보세요', why:'천천히 먹은 날은 같은 끼니에서도 덜 먹게 됐다는 연구가 있어요. 꼭꼭 씹기보다 숟가락 내려놓기가 지키기 쉬워요.'},
-  {id:'protein', q:'빵이나 면만으로 때우는 끼니가 많아요', s:'단백질 없는 끼니', todo:'다음 끼니에 달걀이나 두부 하나만 얹어 보세요', why:'단백질이 들어간 끼니가 더 든든했다는 연구가 있어요. 먹고 나서 금방 출출했다면 이것부터 봐 주세요.'}
+// 5개 영역. items = [체크 문장, 오늘 해 볼 것]
+const CATS = [
+  {id:'meal', name:'끼니 거르기', q:'오늘 끼니, 제대로 챙겼어요?', type:'참다가 몰아 먹는 편',
+   lead:'적게 먹으려고 애쓰는데, 그 부족한 만큼이 뒤에서 한꺼번에 나와요.',
+   why:'끼니가 가볍거나 단백질이 적으면 먹고 나서도 든든함이 덜해요. 그러면 의지가 약해서가 아니라 배가 고파서 더 찾게 돼요. 이 유형은 줄이기보다 끼니를 제대로 채우는 게 먼저예요.',
+   src:['단백질을 먹으면 배고픔이 줄고 포만감이 늘었다는 분석','https://pubmed.ncbi.nlm.nih.gov/32768415/'],
+   items:[['아침은 커피 한 잔이 전부예요','커피 옆에 삶은 달걀이나 두유 하나를 같이 두세요'],
+          ['샐러드 먹은 날은 꼭 뭐가 더 당겨요','샐러드에 달걀이나 닭고기, 밥 반 공기를 같이 드세요'],
+          ['너무 배고픈 상태로 퇴근해요','퇴근 한 시간 전에 우유나 바나나를 하나 드세요'],
+          ['밥은 반만 먹고 빵이나 과자로 채워요','밥은 평소만큼 먼저 드시고, 간식은 그다음에 정하세요']]},
+  {id:'bite', name:'한입만 습관', q:'“한입만” 한 거, 다 기억나요?', type:'한입이 쌓이는 편',
+   lead:'“나 별로 안 먹었는데”라는 말, 자주 하지 않으세요?',
+   why:'거짓말이 아니라 정말 기억이 안 나는 거예요. 사람은 먹은 양을 실제보다 적게 떠올리는 편이고, 특히 끼니 사이에 먹은 간식을 잘 빠뜨린다고 해요. 식단을 더 줄이기 전에 한입부터 눈에 보이게 해 보세요.',
+   src:['끼니 사이에 먹은 간식은 실제보다 적게 적었다는 연구','https://pubmed.ncbi.nlm.nih.gov/9578234/'],
+   items:[['“한 입만”이 하루에 세 번은 넘어요','한 입도 접시에 덜어서 앉아서 드세요'],
+          ['남은 음식이 아까워서 제가 다 먹어요','먹기 전에 덜어서 통에 먼저 담아 두세요'],
+          ['요리하면서 간 보다가 배가 차요','간은 작은 숟가락으로, 마지막에 한 번만 보세요'],
+          ['과자 봉지를 열면 어느새 바닥이 보여요','봉지째 말고 먹을 만큼만 접시에 덜어 드세요']]},
+  {id:'night', name:'야식 유혹', q:'밤만 되면 뭐가 당겨요?', type:'밤마다 야식이 당기는 편',
+   lead:'낮에는 잘하다가 밤만 되면 다른 사람이 되는 것 같죠?',
+   why:'같은 음식도 늦게 먹었을 때 배고픔이 더 컸다는 작은 실험이 있어요. 잠이 모자란 날에는 하루에 먹는 양이 늘었다는 분석도 있고요. 밤에 참는 것보다 낮에 채우고 조금 일찍 자는 쪽이 훨씬 쉬워요.',
+   src:['잠을 줄이면 먹는 양이 늘었다는 분석','https://www.nature.com/articles/ejcn2016201','늦게 먹으면 배고픔이 커졌다는 실험','https://pubmed.ncbi.nlm.nih.gov/36198293/'],
+   items:[['낮엔 잘 참다가 밤 10시쯤 꼭 뭘 먹어요','오후 4시쯤 간식을 하나 정해 두고 챙겨 드세요'],
+          ['배는 안 고픈데 영상만 켜면 입이 심심해요','영상을 켜기 전에 따뜻한 차부터 한 잔 준비하세요'],
+          ['자려고 누워서 배달 앱을 구경해요','배달 앱을 첫 화면에서 빼고 밤 알림을 꺼 두세요'],
+          ['늦게 자는 날엔 집에 있는 걸 다 꺼내 먹어요','배고파지기 전에, 평소보다 30분만 먼저 누워 보세요']]},
+  {id:'week', name:'주말 과식', q:'주말에 평일보다 많이 먹어요?', type:'주말에 몰아서 먹는 편',
+   lead:'평일에 열심히 한 게 주말이면 제자리로 돌아와서 억울하셨죠?',
+   why:'주말에 몸무게가 오르고 평일에 내려가는 건 흔한 흐름이에요. 한 연구에서는 평일에 다시 잘 돌아온 사람들이 몸무게를 빼거나 유지하는 경우가 많았어요. 주말을 완벽하게 보내는 것보다 월요일에 평소대로 돌아오는 게 중요해요.',
+   src:['주말과 평일의 몸무게 흐름을 본 연구','https://pubmed.ncbi.nlm.nih.gov/24504358/'],
+   items:[['평일에 참았다가 주말에 몰아서 먹어요','먹고 싶은 건 주말까지 참지 말고 평일에도 한 번 드세요'],
+          ['약속 있는 날은 하루 종일 그냥 막 먹어요','약속 한 끼만 즐기고 나머지 두 끼는 평소대로 드세요'],
+          ['주말에 집에 있으면 계속 뭘 집어 먹어요','오후에 30분만 나갔다 오세요. 집에 있는 시간부터 줄여 봐요'],
+          ['주말엔 늦잠 자고 첫 끼부터 배달시켜요','주말 첫 끼로 먹을 걸 금요일에 미리 사 두세요']]},
+  {id:'mind', name:'굶는 다이어트', q:'아무리 굶어도 안 빠져요?', type:'굶어도 안 빠지는 편',
+   lead:'이렇게 안 먹는데 왜 그대로인지 답답하셨죠?',
+   why:'거의 안 먹는데 안 빠진다는 사람 10명을 재어 본 연구가 있어요. 실제로 먹은 양이 적어 낸 양보다 훨씬 많았어요. 먹은 걸 다 기억하기가 그만큼 어려워요. 살이 빠지는 동안 몸이 쓰는 에너지가 줄었다는 연구도 많고요. 그래서 더 굶기보다 끼니를 챙기고, 먹은 걸 남겨 보는 게 먼저예요.',
+   src:['적게 먹어도 안 빠진다는 사람들의 실제 먹은 양을 잰 연구','https://pubmed.ncbi.nlm.nih.gov/1454084/'],
+   items:[['거의 안 먹는데 몸무게가 그대로예요','음료, 소스, 간식까지 사흘만 사진으로 남겨 보세요'],
+          ['점심 굶으면 저녁에 두 배로 먹어요','점심을 반이라도 챙겨 드세요'],
+          ['많이 먹은 다음 날은 아예 굶어요','다음 날 첫 끼부터 평소대로 드세요'],
+          ['굶어서 빼도 며칠이면 돌아와요','끼니는 그대로 두고 단 음료부터 하나 줄여 보세요']]}
 ];
-const ORDER = ['screen','fast','left','protein','sit']; // 화면에 보이는 순서
+// 두 영역이 같이 2개 이상일 때 덧붙이는 분석
+const PAIRS = [
+  ['meal','night','끼니 거르기와 야식 유혹을 같이 체크하셨어요. 낮에 덜 먹은 게 밤으로 넘어갔을 수 있어요. 밤을 참기 전에 낮 끼니부터 채워 보세요.'],
+  ['week','mind','주말 과식과 굶는 다이어트를 같이 체크하셨어요. 평일에 너무 참아서 주말에 더 많이 먹게 되는 걸 수 있어요. 평일 끼니부터 챙겨 보세요.'],
+  ['meal','mind','끼니 거르기와 굶는 다이어트를 같이 체크하셨어요. 거른 만큼 배고파져서 다음 끼니나 간식이 커지는 걸 수 있어요. 하루 한 끼라도 시간을 정해서 챙겨 보세요.'],
+  ['bite','night','한입만 습관과 야식 유혹을 같이 체크하셨어요. 하루 중 기억에 없는 간식이 저녁에 몰려 있을 수 있어요. 저녁 7시 이후에 먹은 것만 사흘 적어 보세요.'],
+  ['bite','week','한입만 습관과 주말 과식을 같이 체크하셨어요. 모임에서 조금씩 집어 먹는 게 쌓였을 수 있어요. 앞접시에 한 번에 덜어 놓고 드셔 보세요.']
+];
+const FIRST = ['meal','mind','night','week','bite']; // 개수가 같을 때 먼저 볼 순서
 const $ = id => document.getElementById(id);
-$('list').innerHTML = ORDER.map(k => { const i = ITEMS.find(x => x.id === k); return `<label><input type="checkbox" value="${i.id}"><span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6 7.4-8" fill="none" stroke="#191917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${i.q}</span></label>`; }).join('');
-$('start').addEventListener('click', () => { $('intro').hidden = true; $('check').hidden = false; scrollTo(0, 0); $('q').focus({preventScroll:true}); });
-const picked = () => [...document.querySelectorAll('#list input:checked')].map(x => x.value);
-$('list').addEventListener('change', () => { const n = picked().length; $('show').textContent = n ? `${n}개 체크, 결과 보기` : '결과 보기'; });
-const care = i => i.care ? `<p class="care">${i.care}</p>` : '';
-$('show').addEventListener('click', () => {
-  const on = ITEMS.filter(i => picked().includes(i.id));
-  if (!on.length) {
-    $('head').textContent = '하나도 없으면 이미 잘하고 있는 거예요';
-    $('one').innerHTML = '<h3>지금 하던 대로 이어 가 보세요</h3><p>습관은 괜찮은데 몸무게가 그대로라면, 며칠 말고 몇 주 흐름으로 봐 주세요.</p>';
-  } else {
-    $('head').innerHTML = on.length === 1 ? '딱 하나네요.<br><mark>이것만</mark> 해 봐요' : `${on.length}개네요.<br>오늘은 <mark>하나만</mark> 해요`;
-    const f = on[0];
-    $('one').innerHTML = `<p class="from">${f.s}</p><h3>${f.todo}</h3><p>${f.why}</p>${care(f)}`;
-  }
-  $('rest').hidden = on.length < 2;
-  $('more').innerHTML = on.slice(1).map(i => `<details><summary>${i.s}</summary><p><b>${i.todo}</b><br>${i.why}</p>${care(i)}</details>`).join('');
-  $('check').hidden = true; $('result').hidden = false; scrollTo(0, 0); $('head').focus({preventScroll:true});
-});
-$('again').addEventListener('click', () => { $('result').hidden = true; $('check').hidden = false; scrollTo(0, 0); });
+const on = CATS.map(() => new Set());
+let step = 0;
+const TICK = '<span class="dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.6 3.6 7.4-8" fill="none" stroke="#191917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function show(id){ for (const s of ['intro','check','result']) $(s).hidden = s !== id; scrollTo(0, 0); }
+function draw(){
+  const c = CATS[step];
+  $('prog').innerHTML = CATS.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
+  $('no').textContent = `${step + 1} / 5 ${c.name}`;
+  $('q').textContent = c.q;
+  $('list').innerHTML = c.items.map((it, i) => `<label><input type="checkbox" value="${i}" ${on[step].has(i) ? 'checked' : ''}>${TICK}<span>${it[0]}</span></label>`).join('');
+  $('next').textContent = step === 4 ? '분석 보기' : '다음';
+  $('priv').hidden = step > 0;
+  show('check'); $('q').focus({preventScroll:true});
+}
+$('list').addEventListener('change', e => { const i = +e.target.value; e.target.checked ? on[step].add(i) : on[step].delete(i); });
+$('start').addEventListener('click', () => { step = 0; draw(); });
+$('back').addEventListener('click', () => { if (step) { step--; draw(); } else show('intro'); });
+$('next').addEventListener('click', () => { if (step < 4) { step++; draw(); } else result(); });
+$('again').addEventListener('click', () => { on.forEach(s => s.clear()); step = 0; draw(); });
 $('form').href = FORM_URL;
+const li = x => `<li><span>${x[0]}</span><b>${x[1]}</b></li>`;
+function result(){
+  const R = CATS.map((c, i) => ({c, n: on[i].size, picks: [...on[i]].sort().map(k => c.items[k])}))
+    .sort((a, b) => b.n - a.n || FIRST.indexOf(a.c.id) - FIRST.indexOf(b.c.id));
+  const total = R.reduce((s, r) => s + r.n, 0), top = R[0];
+  $('map').innerHTML = CATS.map((c, i) => `<div class="row ${total && c === top.c ? 'top' : ''}"><b>${c.name}</b><span class="pips" role="img" aria-label="4개 중 ${on[i].size}개">${[0,1,2,3].map(k => `<i class="${k < on[i].size ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
+  if (!total) {
+    $('kind').textContent = '내 습관 분석';
+    $('head').textContent = '습관은 이미 잘 잡혀 있어요';
+    $('lead').textContent = '지금 하던 대로 이어 가셔도 좋아요.';
+    $('body').innerHTML = '<div class="sec"><h3>그런데 몸무게가 그대로라면</h3><p>하루 숫자 말고 몇 주 흐름으로 봐 주세요. 먹은 걸 사흘만 사진으로 남겨 보면 놓친 부분이 보이기도 해요.</p></div>';
+  } else {
+    $('kind').textContent = `20개 중 ${total}개, 나는`;
+    $('head').innerHTML = `<mark>${top.c.type}</mark>이에요`;
+    $('lead').textContent = top.c.lead;
+    const has = id => R.find(r => r.c.id === id).n >= 2;
+    const pair = PAIRS.filter(x => has(x[0]) && has(x[1])).sort((x, y) => y.slice(0,2).includes(top.c.id) - x.slice(0,2).includes(top.c.id))[0];
+    const all = R.flatMap(r => r.picks), first = all.slice(0, 3), later = all.slice(3);
+    $('body').innerHTML =
+      `<div class="sec"><h3>왜 이런 걸까요?</h3><p>${top.c.why}</p>${pair ? `<p>${pair[2]}</p>` : ''}</div>` +
+      `<div class="sec"><h3>이번 주는 ${first.length > 1 ? `이 ${first.length}가지만` : '이것만'} 해 보세요</h3><ul class="todo">${first.map(li).join('')}</ul></div>` +
+      (later.length ? `<div class="sec"><details><summary>나머지 ${later.length}개 해결법 보기</summary><ul class="todo">${later.map(li).join('')}</ul></details></div>` : '');
+  }
+  show('result'); $('head').focus({preventScroll:true});
+}
 </script>
 </body>
 </html>
